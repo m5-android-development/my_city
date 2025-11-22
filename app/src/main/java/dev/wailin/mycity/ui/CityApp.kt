@@ -218,9 +218,10 @@ fun TwoPanelsScreen(
             CityScreen(
                 categories = categories,
                 onCategorySelect = onCategorySelect,
-                modifier = modifier
+                modifier = Modifier
                     .weight(1f)
                     .padding(
+                        top = dimensionResource(R.dimen.spacing_md),
                         start = dimensionResource(R.dimen.spacing_md),
                         end = dimensionResource(R.dimen.spacing_md),
                     ),
@@ -229,9 +230,10 @@ fun TwoPanelsScreen(
             RecommendationsScreen(
                 recommendations = recommendations,
                 onRecommendationSelect = onRecommendationSelect,
-                modifier = modifier
+                modifier = Modifier
                     .weight(1f)
                     .padding(
+                        top = dimensionResource(R.dimen.spacing_md),
                         start = dimensionResource(R.dimen.spacing_md),
                         end = dimensionResource(R.dimen.spacing_md),
                     ),
@@ -241,7 +243,7 @@ fun TwoPanelsScreen(
         RecommendationDetailsScreen(
             recommendation = recommendation,
             category = category,
-            modifier = modifier.weight(1f),
+            modifier = Modifier.weight(1f),
         )
     }
 }
@@ -264,9 +266,10 @@ fun ThreePanelsScreen(
         CityScreen(
             categories = categories,
             onCategorySelect = onCategorySelect,
-            modifier = modifier
+            modifier = Modifier
                 .weight(1f)
                 .padding(
+                    top = dimensionResource(R.dimen.spacing_md),
                     start = dimensionResource(R.dimen.spacing_md),
                     end = dimensionResource(R.dimen.spacing_md),
                 ),
@@ -275,9 +278,10 @@ fun ThreePanelsScreen(
         RecommendationsScreen(
             recommendations = recommendations,
             onRecommendationSelect = onRecommendationSelect,
-            modifier = modifier
+            modifier = Modifier
                 .weight(1f)
                 .padding(
+                    top = dimensionResource(R.dimen.spacing_md),
                     start = dimensionResource(R.dimen.spacing_md),
                     end = dimensionResource(R.dimen.spacing_md),
                 ),
@@ -286,7 +290,7 @@ fun ThreePanelsScreen(
         RecommendationDetailsScreen(
             recommendation = recommendation,
             category = category,
-            modifier = modifier.weight(2f),
+            modifier = Modifier.weight(2f),
         )
     }
 }
