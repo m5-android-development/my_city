@@ -17,6 +17,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.dimensionResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import dev.wailin.mycity.R
 import dev.wailin.mycity.data.DataSource
@@ -86,7 +87,14 @@ fun CityApp(
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         topBar = {
+            val title = when (currentScreen) {
+                CityScreen.CATEGORY_LIST -> stringResource(R.string.app_name)
+                CityScreen.RECOMMENDATION_LIST -> stringResource(R.string.choose_recommendation)
+                CityScreen.RECOMMENDATION_DETAIL -> recommendation?.title ?: "-"
+            }
+
             CityTopBar(
+                title = title,
                 shouldShowBackButton = currentScreen != CityScreen.CATEGORY_LIST,
                 onBackClick = {
                     when (currentScreen) {

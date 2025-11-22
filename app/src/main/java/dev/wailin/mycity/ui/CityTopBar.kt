@@ -20,6 +20,7 @@ import dev.wailin.mycity.R
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CityTopBar(
+    title: String,
     shouldShowBackButton: Boolean,
     onBackClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -35,7 +36,7 @@ fun CityTopBar(
         ),
         title = {
             Text(
-                text = stringResource(R.string.app_name),
+                text = title,
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.SemiBold,
             )
