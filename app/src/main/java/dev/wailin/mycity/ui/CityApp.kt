@@ -1,6 +1,7 @@
 package dev.wailin.mycity.ui
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -47,11 +48,11 @@ fun CityApp(
     val uiState by viewModel.uiState.collectAsState()
 
     val dataSource = DataSource()
-    val category = uiState.selectedCategory ?: dataSource.categories.first()
+    val category = uiState.selectedCategory
     val recommendations = dataSource.recommendations.filter {
-        it.categoryId == (uiState.selectedCategory?.id ?: 1)
+        it.categoryId == uiState.selectedCategory?.id
     }
-    val recommendation = uiState.selectedRecommendation ?: dataSource.recommendations.first()
+    val recommendation = uiState.selectedRecommendation
 
     when (windowSize) {
         WindowWidthSizeClass.Medium -> {
@@ -72,7 +73,7 @@ fun CityApp(
     }
 
 
-    val onCategorySelect =  { category: Category ->
+    val onCategorySelect = { category: Category ->
         currentScreen = CityScreen.RECOMMENDATION_LIST
         viewModel.selectCategory(category)
     }
@@ -93,10 +94,12 @@ fun CityApp(
                             currentScreen = CityScreen.CATEGORY_LIST
                             viewModel.unselectCategory()
                         }
+
                         CityScreen.RECOMMENDATION_DETAIL -> {
                             currentScreen = CityScreen.RECOMMENDATION_LIST
                             viewModel.unselectRecommendation()
                         }
+
                         else -> {
                             currentScreen = CityScreen.CATEGORY_LIST
                             viewModel.resetUiState()
@@ -154,9 +157,9 @@ fun CityApp(
 @Composable
 fun OnePanelScreen(
     categories: List<Category>,
-    category: Category,
+    category: Category?,
     recommendations: List<Recommendation>,
-    recommendation: Recommendation,
+    recommendation: Recommendation?,
     currentScreen: CityScreen,
     onCategorySelect: (Category) -> Unit,
     onRecommendationSelect: (Recommendation) -> Unit,
@@ -190,6 +193,9 @@ fun OnePanelScreen(
         }
 
         CityScreen.RECOMMENDATION_DETAIL -> {
+            if (category == null || recommendation == null) {
+                return
+            }
             RecommendationDetailsScreen(
                 recommendation = recommendation,
                 category = category,
@@ -202,9 +208,9 @@ fun OnePanelScreen(
 @Composable
 fun TwoPanelsScreen(
     categories: List<Category>,
-    category: Category,
+    category: Category?,
     recommendations: List<Recommendation>,
-    recommendation: Recommendation,
+    recommendation: Recommendation?,
     isCityScreen: Boolean,
     onCategorySelect: (Category) -> Unit,
     onRecommendationSelect: (Recommendation) -> Unit,
@@ -251,9 +257,9 @@ fun TwoPanelsScreen(
 @Composable
 fun ThreePanelsScreen(
     categories: List<Category>,
-    category: Category,
+    category: Category?,
     recommendations: List<Recommendation>,
-    recommendation: Recommendation,
+    recommendation: Recommendation?,
     onCategorySelect: (Category) -> Unit,
     onRecommendationSelect: (Recommendation) -> Unit,
     modifier: Modifier = Modifier,

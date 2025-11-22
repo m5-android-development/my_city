@@ -5,6 +5,9 @@
     <string name="back_to_categories">Back to categories screen.</string>
     <string name="back_to_recommendations">Back to recommendations screen.</string>
 
+    <string name="empty_recommendations">Choose a category.</string>
+    <string name="empty_recommendation_detail">Choose a category and place.</string>
+
     <string name="rating_label">Rating: %s/5.0</string>
     <string name="rating_label_with_count">Rating: %s/5.0 (%s)</string>
 

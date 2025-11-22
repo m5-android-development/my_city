@@ -35,6 +35,17 @@ fun RecommendationsScreen(
         modifier = modifier
             .fillMaxHeight(),
     ) {
+        if (recommendations.isEmpty()) {
+            item {
+                Text(
+                    text = stringResource(R.string.empty_recommendations),
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier
+                        .padding(dimensionResource(R.dimen.spacing_md))
+                )
+            }
+        }
+
         items(recommendations) { recommendation ->
             RecommendationListItem(
                 recommendation = recommendation,

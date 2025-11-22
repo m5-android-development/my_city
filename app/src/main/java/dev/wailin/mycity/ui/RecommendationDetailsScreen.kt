@@ -1,5 +1,6 @@
 package dev.wailin.mycity.ui
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -20,10 +21,23 @@ import dev.wailin.mycity.model.Recommendation
 
 @Composable
 fun RecommendationDetailsScreen(
-    recommendation: Recommendation,
-    category: Category,
+    recommendation: Recommendation?,
+    category: Category?,
     modifier: Modifier = Modifier,
 ) {
+
+    if (category == null || recommendation == null) {
+        Box(modifier = modifier) {
+            Text(
+                text = stringResource(R.string.empty_recommendation_detail),
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier
+                    .padding(dimensionResource(R.dimen.spacing_lg))
+            )
+        }
+        return
+    }
+
     Column(
         modifier = modifier
             .fillMaxHeight(),
